@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>site legal</title>
+    <style>
+        body {
+            background-color: antiquewhite;
+        }
+    </style>
+</head>
+<body>
+    <h1>Botão</h1>
+    <input type="text" id="input">
+    <button id="btn">Clique</button>
+
+    <script>
+        let input = document.getElementById("input");
+        let btn = document.getElementById("btn");
+
+        input.value = localStorage.getItem("valor");
+
+        btn.addEventListener("click", function() {
+            if (input.value != '') {
+                localStorage.setItem("valor", input.value);
+            }
+
+            input.value = '';
+        });
+    </script>
+</body>
+</html>
